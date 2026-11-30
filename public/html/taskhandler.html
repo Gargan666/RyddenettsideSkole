@@ -1,0 +1,25 @@
+<head>
+    <base href="/">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+    <main>
+        <form id="task-submit">
+            <input type="text" id="name" placeholder="task name" required autocomplete="off">
+            <input type="text" id="description" placeholder="task description" autocomplete="off">
+            <input type="number" min="1" max="10" id="difficulty" placeholder="difficulty (1-10)" autocomplete="new-password">
+            <input type="number" min="0" id="avgDur" placeholder="average duration (seconds)" autocomplete="new-password">
+            <input type="color" id="color">
+            <button id="submitBtn">submit</button>
+        </form>
+
+        <div>
+            <ul id="tasktypeList"></ul>
+            <button id="tasktypeListRefresh">refresh</button>
+        </div>
+    </main>
+
+    <script type="module" src="javascript/taskmanager.js"></script>
+    <script type="module" src="javascript/partials.js"></script>
+</body>
