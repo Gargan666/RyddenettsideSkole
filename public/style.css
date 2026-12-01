@@ -1,0 +1,53 @@
+#calendar-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+    position: absolute;
+    width: 1500px;
+    box-sizing: border-box;
+}
+
+.calendar-week {
+    text-align: center;
+    width: 400px; 
+    height: 300px;
+
+    border: 1px solid gray;
+    color: gray;
+    white-space: wrap;
+    display:inline-block;
+    margin: none;
+    float: none;
+    flex-shrink:0;
+}
+
+#current-week {
+
+    border: 2px solid black;
+    color: black;
+
+}
+
+.calendar-day {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    color: gray;
+
+    list-style-type: none;
+}
+
+.calendar-week-day-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    padding-left: 0;
+}
+
+.taskmanager-section {
+    margin: 20px;
+    border: 1px solid gray;
+}

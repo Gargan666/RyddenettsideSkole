@@ -5,6 +5,9 @@
 <body>
     <div id="header"></div>
     <main>
+        <!-- task type-->
+        <div class="taskmanager-section">
+        <p>Task type</p>
         <form id="task-submit">
             <input type="text" id="name" placeholder="task name" required autocomplete="off">
             <input type="text" id="description" placeholder="task description" autocomplete="off">
@@ -18,6 +21,56 @@
             <ul id="tasktypeList"></ul>
             <button id="tasktypeListRefresh">refresh</button>
         </div>
+
+        </div>
+        
+        <!-- daily task-->
+        <div class="taskmanager-section">
+        <p>daily task</p>
+        <form id="dailyTask-submit">
+            <input type="number" id="dailyTaskType" placeholder="task type" required autocomplete="off">
+            <button id="submitBtn-daily">submit</button>
+        </form>
+
+        <div>
+            <ul id="dailyTaskList"></ul>
+            <button id="dailyTaskListRefresh">refresh</button>
+        </div>
+        </div>
+
+        <!-- weekly task-->
+        <div class="taskmanager-section">
+        <p>weekly task</p>
+        <form id="weeklyTask-submit">
+            <input type="number" id="weeklyTaskType" placeholder="task type" required autocomplete="off">
+            <input type="number" id="weeklyTaskDay" placeholder="day per week" required autocomplete="off">
+            <button id="submitBtn-weekly">submit</button>
+        </form>
+
+        <div>
+            <ul id="weeklyTaskList"></ul>
+            <button id="weeklyTaskListRefresh">refresh</button>
+        </div>
+
+        </div>
+
+        <!-- manual task-->
+        <div class="taskmanager-section">
+        <p>manual task</p>
+        <form id="manualTask-submit">
+            <input type="text" id="manualTaskDescription" placeholder="task description" required autocomplete="off">
+            <input type="date" id="manualTaskDate" placeholder="task date" required autocomplete="off">
+            <input type="number" id="manualTaskType" placeholder="task type" required autocomplete="off">
+            <button id="submitBtn-manual">submit</button>
+        </form>
+
+        <div>
+            <ul id="manualTaskList"></ul>
+            <button id="manualTaskListRefresh">refresh</button>
+        </div>
+
+        </div>
+        
     </main>
 
     <script type="module" src="javascript/taskmanager.js"></script>

@@ -45,6 +45,12 @@ app.get("/api/get/task", (req, res) => {
         `).all();
     res.json(task);
 });
+app.get("/api/get/task/:id", (req, res) => {
+    const task = db.prepare(`
+        SELECT * FROM task WHERE id = ?
+        `).get(req.params.id);
+    res.json(task);
+});
 
 app.get("/api/get/weeklyTask", (req, res) => {
     const weeklyTask = db.prepare(`
@@ -112,6 +118,117 @@ app.post("/api/post/task", (req, res) => {
     }
 
 });
+
+app.post("/api/post/dailyTask", (req, res) => {
+    const {taskId} = req.body
+
+    if (!taskId) {
+        return res.status(400).json({
+            error: "missing non-null column"
+        })
+    }
+
+    try {
+
+        const result = db.prepare(`
+        INSERT INTO dailyTask (taskId) VALUES (?)
+        `).run(taskId)
+
+        const resultCheck = db.prepare(`
+            SELECT * FROM dailyTask WHERE id = ?
+        `).get(result.lastInsertRowid)
+
+        res.status(201).json(resultCheck)
+
+    } catch (error) {
+        res.status(400).json({error: error.message})
+    }
+
+});
+
+app.post("/api/post/weeklyTask", (req, res) => {
+    const {taskId, dayId} = req.body
+
+    if (!taskId || !dayId) {
+        return res.status(400).json({
+            error: "missing non-null column"
+        })
+    }
+
+    try {
+
+        const result = db.prepare(`
+        INSERT INTO weeklyTask (taskId, dayId) VALUES (?, ?)
+        `).run(taskId, dayId)
+
+        const resultCheck = db.prepare(`
+            SELECT * FROM weeklyTask WHERE id = ?
+        `).get(result.lastInsertRowid)
+
+        res.status(201).json(resultCheck)
+
+    } catch (error) {
+        res.status(400).json({error: error.message})
+    }
+
+});
+
+app.post("/api/post/manualTask", (req, res) => {
+    const {description,date,taskId} = req.body
+
+    if (!date || !taskId) {
+        return res.status(400).json({
+            error: "missing non-null column"
+        })
+    }
+
+    try {
+
+        const result = db.prepare(`
+        INSERT INTO manualTask (description, date, taskId) VALUES (?, ?, ?)
+        `).run(description, date, taskId)
+
+        const resultCheck = db.prepare(`
+            SELECT * FROM manualTask WHERE id = ?
+        `).get(result.lastInsertRowid)
+
+        res.status(201).json(resultCheck)
+
+    } catch (error) {
+        res.status(400).json({error: error.message})
+    }
+
+});
+
+
+app.post("/api/post/doneTask", (req, res) => {
+    const {duration,date,taskId,userId} = req.body
+
+    if (!date || !taskId) {
+        return res.status(400).json({
+            error: "missing non-null column"
+        })
+    }
+
+    try {
+
+        const result = db.prepare(`
+        INSERT INTO doneTask (duration, date, taskId, userId) VALUES (?, ?, ?, ?)
+        `).run(duration, date, taskId, userId)
+
+        const resultCheck = db.prepare(`
+            SELECT * FROM doneTask WHERE id = ?
+        `).get(result.lastInsertRowid)
+
+        res.status(201).json(resultCheck)
+
+    } catch (error) {
+        res.status(400).json({error: error.message})
+    }
+
+});
+
+// add user
 
 app.post("/api/post/user", async (req, res) => {
     const {username,password,email} = req.body
